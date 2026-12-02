@@ -1,5 +1,5 @@
 /* =====================================================================
-   NUEZ RUN – Rescate del Bosque · Demo mejorada (Tarea 3)
+   NUEZ RUN – Rescate del Bosque · Versión final (Tarea 4)
    Endless runner de 3 carriles en perspectiva (inspirado en Subway Surfers)
    ===================================================================== */
 "use strict";
