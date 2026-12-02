@@ -85,10 +85,14 @@ const POWERS = {
 };
 
 const CAUSES = {
-  log:    { icon: "🪵", text: "Chocaste con un tronco",            tip: "Consejo: los troncos están en el suelo. ¡Salta con ↑ o deslizando hacia arriba!" },
-  branch: { icon: "🌿", text: "Te golpeó un árbol caído",           tip: "Consejo: los árboles caídos están a media altura. ¡Rueda por debajo con ↓ o deslizando hacia abajo!" },
-  truck:  { icon: "🚜", text: "Chocaste de frente con un camión maderero", tip: "Consejo: los camiones no se pueden saltar. Cambia de sendero con ← → con anticipación." },
-  chaser: { icon: "⚙️", text: "La Taladora te alcanzó",             tip: "Consejo: si tropiezas de lado, la Taladora se acerca. Evita un segundo tropiezo mientras te persigue." }
+  log:    { icon: "🪵", text: "Chocaste con un tronco",            tip: "Consejo: los troncos están en el suelo. ¡Salta con ↑ o Espacio!",
+            tipTouch: "Consejo: los troncos están en el suelo. ¡Salta deslizando el dedo hacia arriba!" },
+  branch: { icon: "🌿", text: "Te golpeó un árbol caído",           tip: "Consejo: los árboles caídos están a media altura. ¡Rueda por debajo con ↓!",
+            tipTouch: "Consejo: los árboles caídos están a media altura. ¡Rueda por debajo deslizando el dedo hacia abajo!" },
+  truck:  { icon: "🚜", text: "Chocaste de frente con un camión maderero", tip: "Consejo: los camiones no se pueden saltar. Cambia de sendero con ← → con anticipación.",
+            tipTouch: "Consejo: los camiones no se pueden saltar. Desliza a un lado con anticipación para cambiar de sendero." },
+  chaser: { icon: "⚙️", text: "La Taladora te alcanzó",             tip: "Consejo: si tropiezas de lado, la Taladora se acerca. Evita un segundo tropiezo mientras te persigue.",
+            tipTouch: "Consejo: si tropiezas de lado, la Taladora se acerca. Evita un segundo tropiezo mientras te persigue." }
 };
 
 const RECORD_KEY = "nuezRunRecord";
@@ -1109,7 +1113,9 @@ function endGame(cause) {
     : "Recogiste " + acornCount + " de " + FOREST_GOAL + " bellotas para restaurar el bosque. ";
   msg += isRecord ? "🎉 ¡Nuevo récord personal!" : "Récord personal: " + record + " puntos.";
   ui.resultMessage.textContent = msg;
-  ui.resultTip.textContent = c.tip;
+  // El consejo y el botón usan el lenguaje del dispositivo (teclas o gestos).
+  ui.resultTip.textContent = IS_TOUCH ? c.tipTouch : c.tip;
+  $("restartButton").textContent = IS_TOUCH ? "🔄 Jugar de nuevo" : "🔄 Jugar de nuevo (Enter)";
 
   exitFullscreen();
   showOnly(resultPanel);
